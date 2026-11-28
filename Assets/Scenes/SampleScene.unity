@@ -3849,6 +3849,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 545399007}
+  - component: {fileID: 545399008}
   m_Layer: 3
   m_Name: FirePoint
   m_TagString: Untagged
@@ -3871,6 +3872,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1780671016}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &545399008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 545399006}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5ae4bd8a487a174eadffd96d5675509, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShootLogic
+  rayDistance: 20
+  bullet: {fileID: 3810806582412894877, guid: 257a5f3f12dfce4478c4a8f4b960e1d2, type: 3}
+  cooldown: 0.2
 --- !u!1 &557982125
 GameObject:
   m_ObjectHideFlags: 0
