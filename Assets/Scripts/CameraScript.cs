@@ -10,32 +10,35 @@ public class CameraScript : MonoBehaviour
     [SerializeField] private float offset = 2f;  
     [SerializeField] private float sphereCastRadius = .5f;
     [SerializeField] private float sphereCastMaxLength = 1f;
+    [SerializeField] private LayerMask walls;
 
+    private Vector3 cachedPosition;
     //Vector2 mouseInput = Mouse.current.delta.ReadValue();
     private void LateUpdate()
     {
-        Ray ray = new Ray(transform.position, Vector3.down);
-        RaycastHit hit;
-        bool hasCollided = Physics.SphereCast(ray ,sphereCastRadius, out hit, sphereCastMaxLength);
-
         transform.LookAt(target.transform.position);
         transform.rotation *= Quaternion.Euler(0f, offset, 0f);
-        
-        if (hasCollided && !hit.collider.CompareTag("Player") && !hit.collider.CompareTag("Gun"))
-        {
-            Vector3 newPosition = transform.position;
-            transform.position = newPosition;
-            Debug.Log("Collision happening");
-            Debug.Log(hit.collider.name);
-        }
+
+        Vector3 targetPosition = target.transform.position;
 
         if (Vector3.Distance(transform.position, target.transform.position) > maxDistance)
         {
             Vector3 direction = (transform.position - target.transform.position).normalized;
-            Vector3 newPosition = target.transform.position + (direction * maxDistance);
+            Vector3 newPosition = targetPosition + (direction * maxDistance);
 
             transform.position = Vector3.Lerp(transform.position, newPosition, speed * Time.deltaTime);
+        }
 
+        Vector3 cameraOffset = transform.position - targetPosition;
+        float distance = cameraOffset.magnitude;
+        
+        if (distance > 0.001f)
+        {
+            Vector3 direction = cameraOffset.normalized;    
+            if (Physics.SphereCast(targetPosition, sphereCastRadius, direction, out RaycastHit hit, distance, walls))
+            {
+                transform.position = targetPosition + (direction * hit.distance);
+            }
         }
 
 
