@@ -3885,6 +3885,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootLogic
   rayDistance: 20
+  realAim: {fileID: 1591535078}
   bullet: {fileID: 3810806582412894877, guid: 257a5f3f12dfce4478c4a8f4b960e1d2, type: 3}
   cooldown: 0.2
 --- !u!1 &557982125
