@@ -80,5 +80,8 @@ public class CharacterAnimator : MonoBehaviour
         anim.SetIKRotationWeight(AvatarIKGoal.LeftHand, 1);
         anim.SetIKPosition(AvatarIKGoal.LeftHand, gunLeftHand.position);
         anim.SetIKRotation(AvatarIKGoal.LeftHand, gunLeftHand.rotation);
+
+        anim.SetLookAtPosition(lookat);
+        anim.SetLookAtWeight(1f, 0f, 1f, 0f, 0.5f);
     }
 }

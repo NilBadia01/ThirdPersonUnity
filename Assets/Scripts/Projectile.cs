@@ -20,7 +20,7 @@ public class Projectile : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.AddRelativeForce(new Vector3(Random.Range(forceMin.x, forceMax.x), Random.Range(forceMin.y, forceMax.y), Random.Range(forceMin.z, forceMax.z)));
-        Destroy(gameObject, disappearTime);
+        //Destroy(gameObject, disappearTime);
         lastPos = transform.position;
         transform.parent = null;
     }
@@ -51,6 +51,6 @@ public class Projectile : MonoBehaviour
         Quaternion decalRotation = Quaternion.LookRotation(hit.normal);
         var newDecal = Instantiate(decal, decalPosition, decalRotation);
         Destroy(newDecal, 3f);
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
 }
