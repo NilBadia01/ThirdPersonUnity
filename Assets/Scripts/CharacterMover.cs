@@ -23,7 +23,7 @@ public class CharacterMover : MonoBehaviour
     GroundDetector gd;
 
     float airSpeedFollowupCurrent;
-    InputSystem_Actions input;
+    public InputSystem_Actions input;
     Quaternion velocityRotation;
     Vector3 lastPos;
     Quaternion lastRot;

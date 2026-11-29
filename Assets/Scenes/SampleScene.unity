@@ -2910,7 +2910,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &423520637
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3887,7 +3887,6 @@ MonoBehaviour:
   rayDistance: 20
   realAim: {fileID: 1591535078}
   bullet: {fileID: 3810806582412894877, guid: 257a5f3f12dfce4478c4a8f4b960e1d2, type: 3}
-  cooldown: 0.2
 --- !u!1 &557982125
 GameObject:
   m_ObjectHideFlags: 0
@@ -17036,6 +17035,7 @@ MonoBehaviour:
   rotationRecover: 20
   knockbackPosition: {x: 0.01, y: 0.1, z: -0.2}
   knockbackRotation: {x: 35, y: 5, z: 5}
+  cMover: {fileID: 1089316528}
 --- !u!54 &1780671018
 Rigidbody:
   m_ObjectHideFlags: 0

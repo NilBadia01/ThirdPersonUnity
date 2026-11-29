@@ -1,7 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public class GenericGun : MonoBehaviour
 {
@@ -23,6 +23,10 @@ public class GenericGun : MonoBehaviour
     public Vector3 knockbackRotation;
     Vector3 originalPosition;
     Quaternion originalRotation;
+    
+    [SerializeField] private CharacterMover cMover;
+    private float reloadTimer = 0;
+    private float firingTimer;
     private void Start()
     {
         originalPosition = transform.localPosition;
@@ -33,12 +37,56 @@ public class GenericGun : MonoBehaviour
     {
         transform.localPosition = Vector3.Lerp(transform.localPosition, originalPosition, positionRecover * Time.deltaTime);
         transform.localRotation = Quaternion.Lerp(transform.localRotation, originalRotation, rotationRecover * Time.deltaTime);
+        firingTimer += Time.deltaTime;
+
+        if (cMover.input.Player.ChangeRiffleMode.WasPressedThisFrame())
+        {
+            automatic = !automatic;
+            Debug.Log("Changed firing mode");
+        }
+
+        if (clipCurrent <= 0)
+        {
+            reloadTimer += Time.deltaTime;
+
+            if (reloadTimer > reloadTime)
+            {
+                clipCurrent = clipMax;
+                reloadTimer = 0;
+            }
+
+            return;
+        }
+
+        if (automatic)
+        {
+            if (Mouse.current.leftButton.isPressed)
+            {
+                if (firingTimer > fireRate)
+                {
+                    Fire();
+                    firingTimer = 0;
+                }
+            }
+            return;
+        }
+
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            if (firingTimer > fireRate)
+            {
+                Fire();
+                firingTimer = 0;
+            }
+        }
+
     }
     public void Fire()
     {
         Destroy(Instantiate(bullet, firePoint.position, firePoint.rotation), 10);
         onFire.Invoke();
         StartCoroutine(Knockback_Corutine());
+        clipCurrent--;
     }
     IEnumerator Knockback_Corutine()
     {
