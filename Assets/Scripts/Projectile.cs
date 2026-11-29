@@ -10,6 +10,8 @@ public class Projectile : MonoBehaviour
     public LayerMask layers;
     public float collisionForceMultiplier = 2f;
     public float radius = .1f;
+    [SerializeField] private GameObject decal;
+
     [HideInInspector]
     public Rigidbody rb;
 
@@ -45,6 +47,10 @@ public class Projectile : MonoBehaviour
         {
             hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
         }
+        Vector3 decalPosition = hit.point + hit.normal * 0.01f;
+        Quaternion decalRotation = Quaternion.LookRotation(hit.normal);
+        var newDecal = Instantiate(decal, decalPosition, decalRotation);
+        Destroy(newDecal, 3f);
         Destroy(gameObject);
     }
 }

@@ -7,8 +7,7 @@ using UnityEngine.SocialPlatforms;
 public class ShootLogic : MonoBehaviour 
 {
     [SerializeField] private float rayDistance = 20f;
-    [SerializeField] private GameObject realAim;
-    [SerializeField] private GameObject bullet;
+    [SerializeField] private GameObject realAim;      [SerializeField] private GameObject bullet;
     void Update()
     {
         RaycastHit hit;
